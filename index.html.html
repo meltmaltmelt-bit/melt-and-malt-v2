@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Melt & Malt — 비 오는 새벽을 위한 초콜릿</title>
+  <meta name="description" content="비 오는 새벽, 조용한 시간을 위한 작은 위로. 프리미엄 바크 초콜릿 브랜드 Melt & Malt."/>
+  <meta name="keywords" content="Melt and Malt, 멜트앤몰트, 프리미엄 초콜릿, 바크 초콜릿, 감성 초콜릿, 새벽 초콜릿"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://www.meltandmalt.kr/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Melt & Malt — 비 오는 새벽을 위한 초콜릿"/>
+  <meta property="og:description" content="비 오는 새벽, 조용한 시간을 위한 작은 위로. 프리미엄 바크 초콜릿 브랜드."/>
+  <meta property="og:url" content="https://www.meltandmalt.kr/"/>
+  <meta property="og:image" content="https://www.meltandmalt.kr/og-image.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Melt & Malt","url":"https://www.meltandmalt.kr","description":"비 오는 새벽, 조용한 시간을 위한 작은 위로. 프리미엄 바크 초콜릿 브랜드","slogan":"비 오는 새벽을 위한 초콜릿","sameAs":["https://www.instagram.com/meltandmalt"]}</script>
+  <!-- ★ Google Analytics: G-XXXXXXXXXX → 실제 측정 ID로 교체 후 주석 해제
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#f5f0e8;--brown-deep:#2a1a0e;--brown-card:#1c0f07;--gold:#c49a4a;--gold-light:#e0b96a}
+html{scroll-behavior:smooth}
+body{background:var(--brown-deep);color:var(--cream);font-family:'EB Garamond',Georgia,serif;font-weight:300;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:1}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--brown-deep);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .9s ease,visibility .9s ease}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-eye{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fu .7s ease .2s forwards}
+.ld-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:300;color:var(--cream);letter-spacing:.04em;opacity:0;animation:fu .8s ease .5s forwards;line-height:1.1;text-align:center}
+.ld-title em{font-style:italic;color:var(--gold-light)}
+.ld-bar{width:160px;height:1px;background:rgba(196,154,74,.15);overflow:hidden;opacity:0;animation:fi .5s ease .8s forwards;position:relative}
+.ld-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:barslide 1.3s ease .9s forwards}
+.ld-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:rgba(245,240,232,.45);letter-spacing:.1em;opacity:0;animation:fi .8s ease 1.1s forwards}
+@keyframes barslide{from{left:-100%}to{left:100%}}
+
+/* ── RAIN ── */
+#rain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.18}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:26px 56px;background:linear-gradient(to bottom,rgba(42,26,14,.92),transparent)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{color:rgba(245,240,232,.6);text-decoration:none;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold-light)}
+
+/* ── FLOATING BUTTONS ── */
+.floats{position:fixed;bottom:32px;right:32px;z-index:300;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;animation:fi 1s ease 2.8s forwards}
+.float-btn{display:flex;align-items:center;gap:9px;background:rgba(30,16,8,.93);border:1px solid rgba(196,154,74,.28);padding:11px 18px;text-decoration:none;color:var(--cream);font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(8px);transition:all .3s;cursor:pointer;white-space:nowrap}
+.float-btn:hover{border-color:var(--gold);color:var(--gold-light);transform:translateY(-2px)}
+.float-icon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;flex-shrink:0}
+.kakao-btn{background:rgba(254,229,0,.12);border-color:rgba(254,229,0,.35);color:#ffe95a}
+.kakao-btn:hover{background:rgba(254,229,0,.2);border-color:rgba(254,229,0,.7);color:#ffe95a;transform:translateY(-2px)}
+
+/* ── MODALS BASE ── */
+.modal{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:rgba(15,7,2,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{background:var(--brown-card);border:1px solid rgba(196,154,74,.22);padding:52px 48px;width:90%;max-width:520px;position:relative;transform:translateY(18px);transition:transform .4s;max-height:90vh;overflow-y:auto}
+.modal.open .modal-box{transform:translateY(0)}
+.modal-close{position:absolute;top:18px;right:22px;background:none;border:none;color:rgba(245,240,232,.3);font-size:1.5rem;cursor:pointer;transition:color .2s;line-height:1}
+.modal-close:hover{color:var(--gold-light)}
+.modal-eye{font-size:.63rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:var(--cream);margin-bottom:28px;line-height:1.2}
+
+/* ── FORM ── */
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.38);margin-bottom:7px}
+.form-input,.form-select,.form-textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(196,154,74,.15);padding:11px 14px;color:var(--cream);font-family:'EB Garamond',serif;font-size:.93rem;outline:none;transition:border-color .3s;-webkit-appearance:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(196,154,74,.5)}
+.form-textarea{resize:vertical;min-height:85px}
+.form-select option{background:var(--brown-card);color:var(--cream)}
+.form-submit{width:100%;margin-top:24px;padding:13px;background:transparent;border:1px solid rgba(196,154,74,.38);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.form-submit:hover{background:rgba(196,154,74,.1);border-color:var(--gold);color:var(--gold-light)}
+.form-submit:disabled{opacity:.5;cursor:not-allowed}
+.form-ok{display:none;text-align:center;padding:36px 0}
+.form-ok-icon{font-size:2rem;margin-bottom:14px;display:block}
+.form-ok-msg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--gold-light);margin-bottom:8px}
+.form-ok-sub{font-size:.8rem;color:rgba(245,240,232,.38);letter-spacing:.08em}
+
+/* ── PRODUCT DETAIL MODAL ── */
+.pd-img{width:100%;height:140px;background:linear-gradient(135deg,rgba(196,154,74,.08),rgba(42,26,14,.6));display:flex;align-items:center;justify-content:center;margin-bottom:28px;border:1px solid rgba(196,154,74,.1);font-size:3rem}
+.pd-badge{display:inline-block;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:4px 12px;margin-bottom:20px}
+.pd-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cream);margin-bottom:14px;line-height:1.1}
+.pd-desc{font-size:.95rem;line-height:1.85;color:rgba(245,240,232,.62);margin-bottom:28px}
+.pd-specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(196,154,74,.1);border:1px solid rgba(196,154,74,.1);margin-bottom:28px}
+.pd-spec{background:var(--brown-card);padding:14px 16px}
+.pd-spec-label{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(196,154,74,.55);margin-bottom:5px}
+.pd-spec-val{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:rgba(245,240,232,.75)}
+.pd-inquiry{width:100%;padding:13px;background:transparent;border:1px solid rgba(196,154,74,.38);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.pd-inquiry:hover{background:rgba(196,154,74,.1);border-color:var(--gold);color:var(--gold-light)}
+
+/* ── NOTIFY SECTION ── */
+.notify-sec{background:rgba(196,154,74,.04);border-top:1px solid rgba(196,154,74,.1);border-bottom:1px solid rgba(196,154,74,.1)}
+.notify-wrap{max-width:640px;margin:0 auto;text-align:center}
+.notify-eye{font-size:.67rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.notify-h{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;color:var(--cream);margin-bottom:12px;line-height:1.3}
+.notify-h em{font-style:italic;color:var(--gold-light)}
+.notify-sub{font-size:.95rem;line-height:1.8;color:rgba(245,240,232,.52);margin-bottom:40px}
+.notify-form{display:flex;gap:0;max-width:440px;margin:0 auto}
+.notify-input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(196,154,74,.2);border-right:none;padding:13px 18px;color:var(--cream);font-family:'EB Garamond',serif;font-size:.95rem;outline:none;transition:border-color .3s}
+.notify-input:focus{border-color:rgba(196,154,74,.5)}
+.notify-input::placeholder{color:rgba(245,240,232,.25)}
+.notify-btn{padding:13px 24px;background:transparent;border:1px solid rgba(196,154,74,.4);color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .3s;white-space:nowrap}
+.notify-btn:hover{background:rgba(196,154,74,.12);border-color:var(--gold)}
+.notify-ok{display:none;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--gold-light);margin-top:20px}
+
+/* ── PDF DOWNLOAD ── */
+.pdf-bar{background:rgba(255,255,255,.02);border:1px solid rgba(196,154,74,.12);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:560px;margin:48px auto 0;transition:all .3s}
+.pdf-bar:hover{border-color:rgba(196,154,74,.35);background:rgba(196,154,74,.04)}
+.pdf-info{text-align:left}
+.pdf-label{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(196,154,74,.55);margin-bottom:5px}
+.pdf-name{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:rgba(245,240,232,.7)}
+.pdf-dl{display:flex;align-items:center;gap:8px;font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;white-space:nowrap;transition:color .2s}
+.pdf-dl:hover{color:var(--gold-light)}
+.pdf-dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 56px;z-index:2;overflow:hidden}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,74,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-38%,-50%);pointer-events:none}
+.hero-lamp{position:absolute;right:76px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent 0%,rgba(196,154,74,.3) 28%,rgba(196,154,74,.55) 54%,rgba(196,154,74,.12) 80%,transparent 100%)}
+.hero-lamp::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:190px;height:380px;background:radial-gradient(ellipse,rgba(196,154,74,.09) 0%,transparent 70%)}
+.hero-eyebrow{font-family:'Cormorant Garamond',serif;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;opacity:0;animation:fu 1s ease 2.6s forwards}
+.hero-t1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.6rem,8vw,7.2rem);font-weight:300;line-height:1;color:var(--cream);margin-bottom:6px;opacity:0;animation:fu 1s ease 2.8s forwards}
+.hero-t1 em{font-style:italic;color:var(--gold-light);font-weight:300}
+.hero-t2{font-family:'Cormorant Garamond',serif;font-size:clamp(3.6rem,8vw,7.2rem);font-weight:300;line-height:1;color:rgba(245,240,232,.42);margin-bottom:46px;opacity:0;animation:fu 1s ease 3s forwards}
+.hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;font-weight:300;color:rgba(245,240,232,.68);letter-spacing:.04em;margin-bottom:52px;opacity:0;animation:fu 1s ease 3.2s forwards}
+.hero-cta{display:inline-flex;align-items:center;gap:13px;color:var(--cream);text-decoration:none;font-size:.73rem;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid rgba(196,154,74,.48);padding-bottom:7px;transition:all .3s;opacity:0;animation:fu 1s ease 3.4s forwards}
+.hero-cta:hover{color:var(--gold-light);border-bottom-color:var(--gold-light);gap:19px}
+.hero-scroll{position:absolute;bottom:44px;left:56px;display:flex;align-items:center;gap:11px;opacity:0;animation:fi 1s ease 4s forwards}
+.scroll-line{width:38px;height:1px;background:rgba(196,154,74,.38);animation:sp 2s ease-in-out infinite}
+.scroll-txt{font-size:.63rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,240,232,.3)}
+
+/* ── DIVIDER ── */
+.divider{width:1px;height:76px;background:linear-gradient(to bottom,transparent,rgba(196,154,74,.38),transparent);margin:0 auto;position:relative;z-index:2}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:2;padding:110px 56px}
+
+/* STORY */
+.story-wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:76px;align-items:start}
+.story-label{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.story-label::after{content:'';flex:1;height:1px;background:rgba(196,154,74,.22)}
+.story-num{font-family:'Cormorant Garamond',serif;font-size:7.5rem;font-weight:300;line-height:1;color:rgba(196,154,74,.1);margin-bottom:-16px}
+.story-h{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;line-height:1.22;color:var(--cream);margin-bottom:26px}
+.story-h em{font-style:italic;color:var(--gold-light)}
+.story-p{font-size:1rem;line-height:1.95;color:rgba(245,240,232,.62)}
+.story-p+.story-p{margin-top:18px}
+
+/* WORLD */
+.world-sec{background:rgba(255,255,255,.015);border-top:1px solid rgba(196,154,74,.09);border-bottom:1px solid rgba(196,154,74,.09)}
+.world-wrap{max-width:1080px;margin:0 auto}
+.world-eye{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:54px;text-align:center}
+.world-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.8vw,3.3rem);font-weight:300;font-style:italic;text-align:center;color:var(--cream);line-height:1.45;margin-bottom:72px}
+.kw-grid{display:flex;flex-wrap:wrap;gap:11px 18px;justify-content:center;max-width:660px;margin:0 auto}
+.kw{font-family:'Cormorant Garamond',serif;font-size:1.03rem;font-weight:300;color:rgba(245,240,232,.42);letter-spacing:.08em;padding:5px 16px;border:1px solid rgba(196,154,74,.14);border-radius:2px;transition:all .3s;cursor:default}
+.kw:hover{color:var(--gold-light);border-color:rgba(196,154,74,.48);background:rgba(196,154,74,.05)}
+
+/* PRODUCTS */
+.prod-wrap{max-width:1080px;margin:0 auto}
+.prod-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.prod-h{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--cream)}
+.prod-sub{font-size:.76rem;letter-spacing:.16em;color:rgba(245,240,232,.32);text-transform:uppercase;margin-bottom:4px}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.prod-card{background:rgba(255,255,255,.02);border:1px solid rgba(196,154,74,.1);padding:52px 44px;transition:all .4s;position:relative;overflow:hidden;cursor:pointer}
+.prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .5s}
+.prod-card:hover::before{transform:scaleX(1)}
+.prod-card:hover{background:rgba(255,255,255,.04)}
+.prod-no{font-family:'Cormorant Garamond',serif;font-size:.68rem;letter-spacing:.3em;color:var(--gold);margin-bottom:26px}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:var(--cream);margin-bottom:18px;line-height:1.2}
+.prod-desc{font-size:.93rem;line-height:1.88;color:rgba(245,240,232,.52)}
+.prod-tag{display:inline-block;margin-top:26px;font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(196,154,74,.33);padding-bottom:3px}
+.prod-more{display:flex;align-items:center;gap:7px;margin-top:22px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,154,74,.55);transition:color .3s}
+.prod-card:hover .prod-more{color:var(--gold)}
+
+/* CONTENT */
+.cnt-sec{background:linear-gradient(to bottom,var(--brown-deep),rgba(42,26,14,.7),var(--brown-deep))}
+.cnt-wrap{max-width:880px;margin:0 auto;text-align:center}
+.cnt-eye{font-size:.67rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:44px}
+.cnt-h{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.3vw,2.8rem);font-weight:300;font-style:italic;color:var(--cream);line-height:1.5;margin-bottom:60px}
+.scenes{display:flex;flex-direction:column;text-align:left;max-width:540px;margin:0 auto}
+.scene{display:flex;align-items:center;gap:22px;padding:20px 0;border-bottom:1px solid rgba(196,154,74,.08);transition:padding-left .3s}
+.scene:hover{padding-left:10px}
+.scene-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;opacity:.55}
+.scene-txt{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:300;color:rgba(245,240,232,.62);letter-spacing:.04em}
+
+/* CLOSING */
+.closing{text-align:center;padding:150px 56px}
+.close-moon{font-size:1.5rem;margin-bottom:44px;display:block;animation:mf 4s ease-in-out infinite}
+.close-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.75rem,3.8vw,3rem);font-weight:300;font-style:italic;color:var(--cream);line-height:1.5;margin-bottom:60px;max-width:680px;margin-left:auto;margin-right:auto}
+.close-brand{font-family:'Cormorant Garamond',serif;font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+.order-btn{display:inline-flex;align-items:center;gap:11px;margin-top:44px;padding:15px 34px;background:transparent;border:1px solid rgba(196,154,74,.38);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.order-btn:hover{background:rgba(196,154,74,.08);border-color:var(--gold);color:var(--gold-light);gap:17px}
+.cg{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;margin-top:64px}
+.ci-label{font-size:.6rem;letter-spacing:.27em;text-transform:uppercase;color:rgba(196,154,74,.46);margin-bottom:9px}
+.ci-val{font-family:'Cormorant Garamond',serif;font-size:.97rem;color:rgba(245,240,232,.52)}
+
+/* FOOTER */
+footer{position:relative;z-index:2;border-top:1px solid rgba(196,154,74,.1);padding:28px 56px;display:flex;justify-content:space-between;align-items:center}
+.ft-brand{font-family:'Cormorant Garamond',serif;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,240,232,.27)}
+.ft-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.88rem;color:rgba(245,240,232,.18)}
+
+/* ANIMATIONS */
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes sp{0%,100%{opacity:.38;transform:scaleX(1)}50%{opacity:.75;transform:scaleX(1.28);transform-origin:left}}
+@keyframes mf{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.shown{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:22px 24px}.nav-links{display:none}
+  section,.hero{padding:72px 24px}.closing{padding:120px 24px}
+  .story-wrap{grid-template-columns:1fr;gap:36px}
+  .prod-grid{grid-template-columns:1fr}
+  .prod-header{flex-direction:column;align-items:flex-start;gap:14px}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:24px}
+  .hero-lamp{display:none}
+  .floats{bottom:20px;right:16px}
+  .float-btn{padding:9px 14px}
+  .modal-box{padding:36px 24px}
+  .notify-form{flex-direction:column}
+  .notify-input{border-right:1px solid rgba(196,154,74,.2)}
+  .pdf-bar{flex-direction:column;text-align:center}
+  .cg{gap:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <p class="ld-eye">Premium Chocolate</p>
+  <h1 class="ld-title">Melt <em>&</em> Malt</h1>
+  <div class="ld-bar"></div>
+  <p class="ld-tag">비 오는 새벽을 위한 초콜릿</p>
+</div>
+
+<!-- ── RAIN ── -->
+<canvas id="rain"></canvas>
+
+<!-- ── FLOATING BUTTONS (인스타 + 카카오) ── -->
+<div class="floats">
+  <!-- ★ 카카오채널: YOUR_KAKAO_ID → 카카오채널 관리자센터에서 발급받은 채널 ID로 교체 -->
+  <a href="https://pf.kakao.com/_eVxoxhX" target="_blank" class="float-btn kakao-btn">
+    <svg class="float-icon" viewBox="0 0 24 24" stroke="none" fill="#ffe95a">
+      <path d="M12 3C6.477 3 2 6.582 2 11c0 2.754 1.564 5.18 3.938 6.701L5 21l4.027-2.108A11.52 11.52 0 0012 19c5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
+    </svg>
+    카카오 문의
+  </a>
+  <a href="https://instagram.com/meltandmalt" target="_blank" class="float-btn">
+    <svg class="float-icon" viewBox="0 0 24 24">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    @meltandmalt
+  </a>
+</div>
+
+<!-- ── 문의 FORM MODAL ── -->
+<div id="form-modal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('form-modal')">×</button>
+    <div id="form-content">
+      <p class="modal-eye">Order &amp; Inquiry</p>
+      <h2 class="modal-title">주문 &amp;<br/>협업 문의</h2>
+      <div class="form-group">
+        <label class="form-label" for="f-name">이름 / 브랜드명</label>
+        <input type="text" class="form-input" id="f-name" placeholder="홍길동 / Café Lumina"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-contact">연락처 (이메일 또는 인스타)</label>
+        <input type="text" class="form-input" id="f-contact" placeholder="hello@example.com / @instagram"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-type">문의 유형</label>
+        <select class="form-select" id="f-type">
+          <option value="">선택해주세요</option>
+          <option>개인 구매 문의</option>
+          <option>카페 납품 문의</option>
+          <option>OEM / 협업 문의</option>
+          <option>기타</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-msg">내용</label>
+        <textarea class="form-textarea" id="f-msg" placeholder="문의하실 내용을 자유롭게 적어주세요."></textarea>
+      </div>
+      <!-- ★ Formspree: YOUR_FORM_ID → formspree.io에서 발급받은 ID로 교체 -->
+      <button class="form-submit" id="f-btn" onclick="submitForm()">문의 보내기 →</button>
+    </div>
+    <div class="form-ok" id="form-ok">
+      <span class="form-ok-icon">🌙</span>
+      <p class="form-ok-msg">문의가 전달되었습니다.</p>
+      <p class="form-ok-sub">빠른 시일 내에 연락드리겠습니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 제품 상세 MODAL : Strawberry Melt ── -->
+<div id="pd-modal-1" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('pd-modal-1')">×</button>
+    <div class="pd-img">🍓</div>
+    <span class="pd-badge">Signature</span>
+    <h2 class="pd-name">Strawberry Melt</h2>
+    <p class="pd-desc">부드러운 딸기향이 은은하게 퍼지는 얇은 바크 초콜릿입니다. 강한 맛보다 향 중심의 부드러운 인상을 목표로 하며, 따뜻한 라떼와 함께할 때 가장 잘 어울리도록 설계된 시그니처 제품입니다.</p>
+    <div class="pd-specs">
+      <div class="pd-spec"><p class="pd-spec-label">형태</p><p class="pd-spec-val">바크 초콜릿</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">중량</p><p class="pd-spec-val">50g (예정)</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">주요 원료</p><p class="pd-spec-val">화이트초콜릿, 딸기</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">보관 방법</p><p class="pd-spec-val">서늘하고 건조한 곳</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">가격대</p><p class="pd-spec-val">미정 (테스트 론칭 후)</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">페어링</p><p class="pd-spec-val">라떼, 얼그레이</p></div>
+    </div>
+    <button class="pd-inquiry" onclick="closeModal('pd-modal-1');openModal('form-modal')">납품 / 구매 문의하기 →</button>
+  </div>
+</div>
+
+<!-- ── 제품 상세 MODAL : Dark Crunch ── -->
+<div id="pd-modal-2" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('pd-modal-2')">×</button>
+    <div class="pd-img">🍫</div>
+    <span class="pd-badge">Premium</span>
+    <h2 class="pd-name">Signature Dark Crunch</h2>
+    <p class="pd-desc">다크 초콜릿의 깊은 풍미에 견과와 크런치 식감을 더한 바크 초콜릿입니다. 비 오는 새벽, 조용한 시간과 가장 잘 어울리는 진하고 고급스러운 보조 시그니처 제품입니다.</p>
+    <div class="pd-specs">
+      <div class="pd-spec"><p class="pd-spec-label">형태</p><p class="pd-spec-val">바크 초콜릿</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">중량</p><p class="pd-spec-val">50g (예정)</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">주요 원료</p><p class="pd-spec-val">다크초콜릿, 견과류</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">보관 방법</p><p class="pd-spec-val">서늘하고 건조한 곳</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">가격대</p><p class="pd-spec-val">미정 (테스트 론칭 후)</p></div>
+      <div class="pd-spec"><p class="pd-spec-label">페어링</p><p class="pd-spec-val">아메리카노, 위스키</p></div>
+    </div>
+    <button class="pd-inquiry" onclick="closeModal('pd-modal-2');openModal('form-modal')">납품 / 구매 문의하기 →</button>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">Melt &amp; Malt</a>
+  <ul class="nav-links">
+    <li><a href="#story">브랜드</a></li>
+    <li><a href="#world">세계관</a></li>
+    <li><a href="#products">제품</a></li>
+    <li><a href="#notify">출시 알림</a></li>
+    <li><a href="#contact">문의</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-lamp"></div>
+  <p class="hero-eyebrow">Premium Chocolate · Limited Edition Series</p>
+  <h1 class="hero-t1">Melt <em>&</em></h1>
+  <h1 class="hero-t2">Malt</h1>
+  <p class="hero-tag">비 오는 새벽을 위한 초콜릿</p>
+  <a href="#products" class="hero-cta">제품 보기 <svg width="18" height="8" viewBox="0 0 18 8" fill="none"><path d="M0 4h16M13 1l3 3-3 3" stroke="currentColor" stroke-width=".8"/></svg></a>
+  <div class="hero-scroll"><div class="scroll-line"></div><span class="scroll-txt">Scroll</span></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── STORY ── -->
+<section id="story">
+  <div class="story-wrap reveal">
+    <div>
+      <div class="story-label">Brand Story</div>
+      <div class="story-num">01</div>
+    </div>
+    <div>
+      <h2 class="story-h">비 오는 새벽,<br/>혼자 있는<em> 그 시간</em></h2>
+      <p class="story-p">잠들지 못한 새벽, 창밖으로 빗소리가 들려올 때. 따뜻한 음료 하나 앞에 두고 아무것도 하지 않아도 되는 그 조용한 시간 — Melt &amp; Malt는 바로 그 순간을 위해 만들어진 초콜릿입니다.</p>
+      <p class="story-p">거창하지 않아도 됩니다. 새벽의 고요함 속에서, 작은 초콜릿 한 조각이 건네는 작은 위로. 장면과 감각이 먼저 기억되는 브랜드를 만들어갑니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── WORLD ── -->
+<section id="world" class="world-sec">
+  <div class="world-wrap reveal">
+    <p class="world-eye">Brand Universe · Special Collection</p>
+    <h2 class="world-h">"장면과 감각이<br/>먼저 기억되는 브랜드"</h2>
+    <div class="kw-grid">
+      <span class="kw">비</span><span class="kw">새벽</span><span class="kw">밤</span>
+      <span class="kw">빗소리</span><span class="kw">조용한 거리</span><span class="kw">가로등</span>
+      <span class="kw">카페</span><span class="kw">라떼</span><span class="kw">음악</span><span class="kw">초콜릿</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+  <div class="prod-wrap reveal">
+    <div class="prod-header">
+      <h2 class="prod-h">대표 제품</h2>
+      <div>
+        <p class="prod-sub">Bark Chocolate Collection</p>
+        <p style="font-size:.8rem;color:rgba(245,240,232,.3)">클릭하면 상세 정보를 볼 수 있어요</p>
+      </div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card" onclick="openModal('pd-modal-1')">
+        <p class="prod-no">No. 01</p>
+        <h3 class="prod-name">Strawberry<br/>Melt</h3>
+        <p class="prod-desc">부드러운 딸기향이 은은하게 퍼지는 얇은 바크 초콜릿입니다. 강한 맛보다 향 중심의 부드러운 인상을 목표로 하며, 따뜻한 라떼와 잘 어울리는 시그니처 제품입니다.</p>
+        <span class="prod-tag">Signature</span>
+        <p class="prod-more">상세 보기 <svg width="14" height="6" viewBox="0 0 14 6" fill="none" style="display:inline;vertical-align:middle"><path d="M0 3h12M10 1l2 2-2 2" stroke="currentColor" stroke-width=".8"/></svg></p>
+      </div>
+      <div class="prod-card" onclick="openModal('pd-modal-2')">
+        <p class="prod-no">No. 02</p>
+        <h3 class="prod-name">Signature<br/>Dark Crunch</h3>
+        <p class="prod-desc">다크 초콜릿의 깊은 풍미에 견과와 크런치 식감을 더한 바크 초콜릿입니다. 비 오는 새벽의 조용한 시간과 가장 잘 어울리는 진하고 고급스러운 방향의 제품입니다.</p>
+        <span class="prod-tag">Premium</span>
+        <p class="prod-more">상세 보기 <svg width="14" height="6" viewBox="0 0 14 6" fill="none" style="display:inline;vertical-align:middle"><path d="M0 3h12M10 1l2 2-2 2" stroke="currentColor" stroke-width=".8"/></svg></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTENT DIRECTION ── -->
+<section class="cnt-sec">
+  <div class="cnt-wrap reveal">
+    <p class="cnt-eye">Content Direction</p>
+    <h2 class="cnt-h">"제품보다 장면이<br/>먼저 기억되는 브랜드"</h2>
+    <div class="scenes">
+      <div class="scene"><div class="scene-dot"></div><span class="scene-txt">비 오는 새벽, 혼자 있는 방</span></div>
+      <div class="scene"><div class="scene-dot"></div><span class="scene-txt">가로등 아래 빗줄기</span></div>
+      <div class="scene"><div class="scene-dot"></div><span class="scene-txt">검은 우산과 헤드폰</span></div>
+      <div class="scene"><div class="scene-dot"></div><span class="scene-txt">카페 창가의 라떼</span></div>
+      <div class="scene"><div class="scene-dot"></div><span class="scene-txt">파우치에서 꺼내는 초콜릿 한 조각</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 사전 출시 알림 신청 ── -->
+<section id="notify" class="notify-sec">
+  <div class="notify-wrap reveal">
+    <p class="notify-eye">Coming Soon · 출시 알림</p>
+    <h2 class="notify-h">가장 먼저<br/><em>받아보세요</em></h2>
+    <p class="notify-sub">Melt &amp; Malt의 첫 번째 초콜릿이 곧 출시됩니다.<br/>이메일을 남겨주시면 비 오는 새벽, 그 소식을 가장 먼저 전해드립니다.</p>
+    <div class="notify-form">
+      <!-- ★ Formspree notify: YOUR_NOTIFY_ID → 별도 폼 ID로 교체 (또는 동일 ID 사용) -->
+      <input type="email" class="notify-input" id="notify-email" placeholder="이메일 주소를 입력해주세요"/>
+      <button class="notify-btn" onclick="submitNotify()">알림 신청</button>
+    </div>
+    <p class="notify-ok" id="notify-ok">🌙 신청이 완료되었습니다. 비 오는 새벽, 가장 먼저 소식을 전해드릴게요.</p>
+    <!-- ── 브랜드 소개서 PDF 다운로드 ── -->
+    <!-- ★ PDF: brand-intro.pdf 파일을 같은 폴더에 넣으면 다운로드 됩니다 -->
+    <a href="brand-intro.pdf" download class="pdf-bar">
+      <div class="pdf-info">
+        <p class="pdf-label">Brand Document</p>
+        <p class="pdf-name">Melt &amp; Malt 브랜드 소개서.pdf</p>
+      </div>
+      <span class="pdf-dl">
+        다운로드
+        <svg viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M2 13h12"/></svg>
+      </span>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTACT / CLOSING ── -->
+<section id="contact" class="closing">
+  <span class="close-moon">🌙</span>
+  <p class="close-quote">"비 오는 새벽,<br/>조용한 시간을 위한 작은 위로"</p>
+  <p class="close-brand">Melt &amp; Malt</p>
+  <button class="order-btn" onclick="openModal('form-modal')">
+    주문 / 문의하기
+    <svg width="18" height="8" viewBox="0 0 18 8" fill="none"><path d="M0 4h16M13 1l3 3-3 3" stroke="currentColor" stroke-width=".8"/></svg>
+  </button>
+  <div class="cg">
+    <div><p class="ci-label">Instagram</p><p class="ci-val">@meltandmalt</p></div>
+    <div><p class="ci-label">협업 문의</p><p class="ci-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8be6eee7ffe6eae7ffe6eee7ffcbece6eae2e7a5e8e4e6">[email&#160;protected]</a></p></div>
+    <div><p class="ci-label">OEM / 납품</p><p class="ci-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="18757d746c7579746c757d746c587f75797174367b7775">[email&#160;protected]</a></p></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="ft-brand">Melt &amp; Malt · Limited Edition Series</span>
+  <span class="ft-tag">비 오는 새벽을 위한 초콜릿</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('out'), 2400);
+});
+
+// ── MODAL ──
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+  if (id === 'form-modal') {
+    setTimeout(() => {
+      document.getElementById('form-content').style.display = 'block';
+      document.getElementById('form-ok').style.display = 'none';
+    }, 400);
+  }
+}
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', function(e) { if (e.target === this) closeModal(this.id); });
+});
+
+// ── FORM SUBMIT (Formspree) ──
+async function submitForm() {
+  const name    = document.getElementById('f-name').value.trim();
+  const contact = document.getElementById('f-contact').value.trim();
+  const type    = document.getElementById('f-type').value;
+  const msg     = document.getElementById('f-msg').value.trim();
+  if (!name || !contact || !type) { alert('이름, 연락처, 문의 유형을 입력해주세요.'); return; }
+  const btn = document.getElementById('f-btn');
+  btn.textContent = '전송 중...'; btn.disabled = true;
+  // ★ YOUR_FORM_ID → formspree.io에서 발급받은 Form ID로 교체
+  try {
+    await fetch('https://formspree.io/f/xvzwlgor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name, contact, type, message: msg })
+    });
+  } catch(e) {}
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('form-ok').style.display = 'block';
+  btn.textContent = '문의 보내기 →'; btn.disabled = false;
+}
+
+// ── NOTIFY SUBMIT ──
+async function submitNotify() {
+  const email = document.getElementById('notify-email').value.trim();
+  if (!email || !email.includes('@')) { alert('올바른 이메일 주소를 입력해주세요.'); return; }
+  // ★ YOUR_NOTIFY_ID → 출시 알림용 Formspree Form ID로 교체
+  try {
+    await fetch('https://formspree.io/f/xdawbkob', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email, type: '출시알림신청' })
+    });
+  } catch(e) {}
+  document.getElementById('notify-email').style.display = 'none';
+  document.querySelector('.notify-btn').style.display = 'none';
+  document.getElementById('notify-ok').style.display = 'block';
+}
+
+// ── RAIN ──
+const canvas = document.getElementById('rain');
+const ctx = canvas.getContext('2d');
+let drops = [];
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+function initDrops() {
+  drops = [];
+  const n = Math.floor(canvas.width / 6);
+  for (let i = 0; i < n; i++) drops.push({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    len: Math.random() * 18 + 7, speed: Math.random() * 1.7 + 0.7, op: Math.random() * 0.45 + 0.08
+  });
+}
+function drawRain() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drops.forEach(d 
